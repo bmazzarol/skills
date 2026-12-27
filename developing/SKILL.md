@@ -1,0 +1,80 @@
+---
+name: developing
+description: Develops a feature end to end: plan, implement with tests, review to consensus. Use when taking work from idea to reviewed code.
+---
+
+# Developing
+
+Three phases with exit gates: planning, implement, review. The plan is the contract.
+Review divergence reopens planning; it never silently edits the plan.
+
+For details, see:
+
+* [planning.md](./references/planning.md): design tree, frontier questions, plan synthesis
+* [implementation.md](./references/implementation.md): iterative dev loop, refactoring, comments, hygiene
+* [review-loop.md](./references/review-loop.md): Open Code Review consensus loop and divergence handling
+
+## When to Use
+
+Use this skill when:
+
+* Taking a feature, change, or fix from idea to reviewed code
+* The user says "develop this", "build this feature", or "take this from plan to done"
+
+Not for a single trivial edit, or a review-only request. Those skip the phases.
+
+## Phase 1: Planning
+
+Goal: shared understanding between agent and prompter.
+
+1. Capture the seed: the feature, its scope, and its acceptance criteria.
+2. Gather transitive context. Never ask the user for a fact you can discover.
+3. Build the design tree and ask frontier questions one at a time
+   ([planning.md](./references/planning.md)).
+4. Synthesise the plan: approach, ordered steps, alternatives, risks, AC coverage.
+5. Confirm: *"Do we have a shared understanding?"* If no, return to step 2.
+   Do not implement before the prompter confirms.
+
+## Phase 2: Implement
+
+Goal: the code matches the plan, and the codebase is easier to work with than before.
+
+1. Establish the baseline: run the smallest relevant build, test, and lint commands.
+   Fix failures before editing ([implementation.md](./references/implementation.md)).
+2. Implement inside the captured scope. Iterate: edit, gate, refactor.
+3. Fit check: every planned step done, and every deviation from the plan recorded and
+   explained to the prompter. A silent deviation is a broken contract.
+4. Hygiene pass: comments follow the comment rules in
+   [implementation.md](./references/implementation.md); stale comments updated or deleted.
+
+Exit gate: the gate is green and the fit check passes.
+
+## Phase 3: Review
+
+Goal: consensus between implementer and reviewer.
+
+1. Trigger Open Code Review (`ocr`, provided by the nix config).
+2. Read the findings, fix the blocking ones, rerun. Loop until consensus
+   ([review-loop.md](./references/review-loop.md)).
+3. Consensus reached: offer the next step (commit, PR, or close) per the repo's flow.
+4. Divergence: stop, diagnose why, and re-enter Phase 1. See the divergence rule below.
+
+Iteration cap: three review passes without consensus, then escalate one focused
+question to the prompter.
+
+## The Divergence Rule
+
+Divergence is a contract dispute, not a failure. The reviewer and the implementer
+disagree about what "done" means. Handle it in order:
+
+1. Stop implementing. Do not patch around the disagreement.
+2. Diagnose: is the plan wrong, is the review wrong, or is the scope wrong?
+3. Pull in the prompter with the divergent point as the seed.
+4. Re-enter Phase 1 with that seed. The plan is renegotiated, not edited in place.
+
+## Notes
+
+* Run the [writing](../writing/SKILL.md) language pass on anything this skill writes
+  for the prompter to read.
+* Prefer the simplest implementation that holds up under review. Do not let perfection
+  stall good code.
