@@ -22,8 +22,8 @@ description: {Auto-invokable: "Does X for Y." (≤ 150 chars, no trigger phrases
 
 * Third person only: "Processes Excel files…" not "I can process…" or "You can use this to…"
 * **Max 150 characters.** Every extra character costs context in every session.
-* **Auto-invokable skills** (agent decides when to invoke): one clause stating what the skill does. No trigger phrases — the agent matches on the description alone.
-  * Example: `description: "Creates a properly formatted change log for dotnet.common releases."`
+* **Auto-invokable skills** (agent decides when to invoke): one clause stating what the skill does, plus an optional "Use when..." clause for when it applies. The agent matches on the description alone.
+  * Example: `description: "Creates a properly formatted change log for dotnet.common releases. Use when preparing releases."`
 * **User-invokable skills** (only fire on explicit user request): start with `Must be invoked with` + 1–2 trigger phrases in quotes. No what-it-does explanation.
   * Example: `description: "Must be invoked with \"perform a major release\" or \"run the quarterly release\"."`
 * No synonym lists, no implementation detail that belongs in the SKILL.md body.

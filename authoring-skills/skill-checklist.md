@@ -12,7 +12,7 @@ Use this checklist before publishing or committing a skill. Every item must pass
 * [ ] `description` is written in **third person** for auto-invokable skills ("Processes files…" not "I can process…"); user-invokable skills use the `Must be invoked with` form instead
 * [ ] `description` does not contain XML tags
 * [ ] Frontmatter is valid YAML — `description` is wrapped in double quotes if it contains a colon followed by a space, quotes, or `#`
-* [ ] **Auto-invokable skills**: `description` states **what** the skill does in one clause. No trigger phrases — the agent decides from the description alone.
+* [ ] **Auto-invokable skills**: `description` states **what** the skill does and when it applies; a "Use when..." clause is allowed. No synonym lists.
 * [ ] **User-invokable skills**: `description` starts with `Must be invoked with` followed by **1–2 specific trigger phrases** in quotes. No what-it-does explanation.
 * [ ] `description` does not repeat implementation detail already in the SKILL.md body
 * [ ] `name` in frontmatter matches the directory name exactly

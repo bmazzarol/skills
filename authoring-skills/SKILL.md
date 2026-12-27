@@ -10,9 +10,9 @@ the [Agent Skills specification](https://agentskills.io/specification).
 
 For details, see:
 
-* [skill-template.md](./skill-template.md) — fill-in-the-blank SKILL.md template
-* [skill-checklist.md](./skill-checklist.md) — pass/fail checklist before publishing
-* [skill-testing-guide.md](./skill-testing-guide.md) — how to test and iterate a skill
+* [skill-template.md](./skill-template.md): fill-in-the-blank SKILL.md template
+* [skill-checklist.md](./skill-checklist.md): pass/fail checklist before publishing
+* [skill-testing-guide.md](./skill-testing-guide.md): how to test and iterate a skill
 
 ## When to Use
 
@@ -31,7 +31,7 @@ Ask the user:
 2. What user phrases should trigger it? (for user-invokable skills, these become the
    description; for auto-invokable skills, they inform the "what" clause)
 3. Does it need supporting files? (templates, scripts, examples, reference data)
-4. How fragile is the operation? (determines degree of freedom — see template)
+4. How fragile is the operation? (determines degree of freedom; see template)
 
 ### Step 2: Name the Skill
 

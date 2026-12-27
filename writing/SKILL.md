@@ -77,7 +77,7 @@ Same catalog, different strictness:
    Counts are a proxy for tokens, not exact token counts.
 
    ### Cuts
-   - {what was removed} — {rule number and name, e.g. "Cut 1: filler"}
+   - {what was removed}: {rule number and name, e.g. "Cut 1: filler"}
    ```
 
 7. Offer a behaviour check: run one representative task in a fresh session and compare behaviour
