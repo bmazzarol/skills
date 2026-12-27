@@ -10,7 +10,7 @@ Review divergence reopens planning; it never silently edits the plan.
 
 For details, see:
 
-* [planning.md](./references/planning.md): design tree, frontier questions, plan synthesis
+* [planning.md](./references/planning.md): design tree, frontier questions, plan synthesis, depth and challenge pass
 * [implementation.md](./references/implementation.md): the iterative loop, comment rules, quality objective
 * [refactoring.md](./references/refactoring.md): the refactoring method and taste tests
 * [performance.md](./references/performance.md): anti-pattern scan, severity, report format
@@ -29,12 +29,15 @@ Not for a single trivial edit, or a review-only request. Those skip the phases.
 
 Goal: shared understanding between agent and prompter.
 
-1. Capture the seed: the feature, its scope, and its acceptance criteria.
+1. Capture the seed: the feature, its scope, and its acceptance criteria. Fill readiness
+   gaps or split the scope before building the tree.
 2. Gather transitive context. Never ask the user for a fact you can discover.
 3. Build the design tree and ask frontier questions one at a time
    ([planning.md](./references/planning.md)).
 4. Synthesise the plan: approach, ordered steps, alternatives, risks, AC coverage.
-5. Confirm: *"Do we have a shared understanding?"* If no, return to step 2.
+5. Depth pass: the plan must be detailed enough to start coding. Scale depth to blast
+   radius and run the challenge pass ([planning.md](./references/planning.md#depth)).
+6. Confirm: *"Do we have a shared understanding?"* If no, return to step 2.
    Do not implement before the prompter confirms.
 
 ## Phase 2: Implement

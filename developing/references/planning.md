@@ -13,6 +13,17 @@ Adapted from developing-plans and performing-technical-reviews.
 Get the user's feature, plan, or idea. If it is not stated clearly, ask one clarifying
 question to root the design tree.
 
+Check the seed for readiness gaps before building the tree:
+
+| Signal | Gap |
+|---|---|
+| No acceptance criteria | Cannot verify coverage in the plan |
+| Open questions in the body (TBD, unanswered mentions) | Decisions needed before planning |
+| Referenced artefacts not linked ("see the design") | External dependency blocks planning |
+| Scope spans unrelated bounded contexts | Candidate for split |
+
+Fill the gaps interactively, or split the scope, before step 2.
+
 ### 2. Gather transitive context
 
 Before asking any decision question, find everything discoverable the answers might
@@ -82,6 +93,48 @@ Write the confirmed plan so it covers:
 
 Questions that materially change the plan get asked before synthesis. Questions the
 user leaves open stay in an **Open Questions** section of the plan.
+
+## Depth
+
+The plan is detailed enough to start coding, not a high-level summary. Every key step
+is specific enough to act on without further research. Prefer "N/A: {reason}" over a
+silent omission.
+
+Depth scales with blast radius:
+
+| The change is... | Go this deep |
+|---|---|
+| Small and reversible | Core: approach, steps, AC coverage |
+| Touches public contracts or shared code | Plus alternatives, risks, and NFRs (performance, security) |
+| Irreversible, fragile, or a hot path | Plus the full challenge pass |
+
+### Challenge Pass
+
+Attack the draft plan on every dimension before confirming shared understanding:
+
+* **Assumptions:** what does the plan take for granted that nobody stated?
+* **Feasibility:** does the approach actually work against the real codebase?
+* **Hidden work:** what will the steps not cover? Migration, tests, rollout.
+* **NFR soundness:** are performance and security addressed explicitly, not boilerplate?
+* **Alternatives:** is there a real alternative with trade-offs, not a strawman?
+* **Risk completeness:** are the known risks named, or only the comfortable ones?
+* **AC coverage:** does every acceptance criterion map to a step, by name-match?
+* **Target location:** where does the code go, and does it fit existing patterns?
+* **Minimality:** is this the smallest change that satisfies the ACs?
+* **Splitting:** does the scope span unrelated bounded contexts?
+* **Business-goal tension:** does the plan serve the stated goal, or a prettier one?
+
+Re-derive the problem from the seed alone before attacking: forget the plan for a
+moment and ask what the problem actually is. This counters sycophancy in both
+directions: the plan is not judged against its own assumptions, and every challenge is
+verified against evidence before the prompter rules.
+
+For each challenge the prompter rules: **uphold**, **reject**, or **defer**. Uphold
+changes the plan. Reject keeps it, with the evidence recorded. Defer lands in Open
+Questions.
+
+Verdict: **sound**, **sound with conditions**, or **not sound**. Not sound returns to
+the frontier in Process.
 
 ## Error Handling
 
