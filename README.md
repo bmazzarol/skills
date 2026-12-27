@@ -1,3 +1,5 @@
+![skills](skills-icon.png)
+
 # skills
 
 **Agent skills that keep AI writing tight.**
