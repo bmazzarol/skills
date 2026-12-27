@@ -45,13 +45,13 @@ convey.
 
 ## Refactoring and Performance
 
-Two skills will strengthen this phase when they land in this repo:
-
-* **refactoring**: a dedicated refactoring pass over touched code.
-* **performance**: profiling and tuning hot paths.
-
-Until then, step 5 above covers refactoring, and performance work rides the baseline
-gate: measure before claiming a win, and keep the measured delta with the change.
+* **Refactoring:** step 5 above covers small refactors inline. For a substantial pass,
+  run the [refactoring-code](../refactoring-code/SKILL.md) skill: discover, gate,
+  design twice, execute in verifiable increments, report.
+* **Performance:** on C#/.NET, run
+  [analyzing-dotnet-performance-antipatterns](../analyzing-dotnet-performance-antipatterns/SKILL.md)
+  for a tiered anti-pattern scan. On other stacks, measure before claiming a win and
+  keep the measured delta with the change.
 
 ## Guardrails
 
