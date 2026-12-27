@@ -24,6 +24,16 @@ without losing the behaviour.
 More skills land here as they prove themselves. Each one starts life in daily
 work and gets tightened before it goes public.
 
+## Cites
+
+Skills reference each other by name. Rule numbers and section names are stable ids,
+so a citation survives edits to the cited text.
+
+| Skill | Cites |
+|---|---|
+| authoring-skills | writing: language pass on every skill file (checklist and testing guide) |
+| writing | authoring-skills: structure questions, and the full test-and-iterate loop |
+
 ## Setup
 
 ### Pi

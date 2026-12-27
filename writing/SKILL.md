@@ -15,6 +15,9 @@ Terse reply mode: [reply-mode.md](./references/reply-mode.md).
 * Asked to tighten, compress, or optimise existing text
 * Asked "is this efficient?" or "why is the agent ignoring this", where phrasing is the suspect
 
+Skill structure (frontmatter, naming, file layout) belongs to
+[authoring-skills](../authoring-skills/SKILL.md). This skill owns the language only.
+
 ## The Core Test
 
 For every sentence, ask: **would the meaning or the behaviour change if this sentence were
@@ -79,7 +82,8 @@ Same catalog, different strictness:
 
 7. Offer a behaviour check: run one representative task in a fresh session and compare behaviour
    before and after. Run it whenever the context is always-on or drives fragile or irreversible
-   steps.
+   steps. The full test-and-iterate loop lives in
+   [authoring-skills' testing guide](../authoring-skills/skill-testing-guide.md).
 
 ## Error Handling
 

@@ -104,6 +104,7 @@ When Model B struggles, return to Model A with specifics:
 | Produces wrong output format | Add a concrete example of correct output |
 | Gets lost in a long process | Add a progress checklist to the process steps |
 | Invents incorrect steps | Reduce freedom; add explicit constraints |
+| Wordy prose or filler drift | Run the [writing](../writing/SKILL.md) language pass on the skill files |
 
 Repeat: observe, diagnose, fix, re-test.
 

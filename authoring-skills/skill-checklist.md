@@ -28,11 +28,10 @@ Use this checklist before publishing or committing a skill. Every item must pass
 
 ## Content Quality
 
-* [ ] Only adds context the model doesn't already have
-* [ ] Consistent terminology throughout (one term per concept)
-* [ ] No time-sensitive information (no specific dates, version numbers that will go stale)
-* [ ] No Windows-style paths (use forward slashes: `scripts/helper.py`, not `scripts\helper.py`)
+* [ ] Run the [writing](../writing/language-rules.md) language pass on every file
+      (rules Cut 4, Structure 3, Structure 4, Token economics 1)
 * [ ] Examples are concrete, not abstract
+* [ ] No Windows-style paths (use forward slashes: `scripts/helper.py`, not `scripts\helper.py`)
 
 ## Degree of Freedom
 
