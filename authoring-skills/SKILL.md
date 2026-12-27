@@ -44,7 +44,7 @@ Ask the user:
 Use [skill-template.md](./skill-template.md) as the starting point:
 
 * Description **≤ 150 characters**, third person, one clause for what the skill does
-* Description is unquoted YAML — wrap it in double quotes if it contains a colon followed
+* Description is unquoted YAML; wrap it in double quotes if it contains a colon followed
   by a space, quotes, or `#`
 * SKILL.md body under 500 lines; move detail to separate reference files
 * All file references are **one level deep** from SKILL.md

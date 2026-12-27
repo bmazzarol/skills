@@ -14,8 +14,8 @@
 
 Separate the roles:
 
-* **Model A** — the expert who helps author and refine the skill (this session)
-* **Model B** — a fresh agent session with the skill loaded, performing real tasks
+* **Model A**: the expert who helps author and refine the skill (this session)
+* **Model B**: a fresh agent session with the skill loaded, performing real tasks
 
 Alternate improving the skill with Model A and testing with Model B until behavior is consistently
 correct.
