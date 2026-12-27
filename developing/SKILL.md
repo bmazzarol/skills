@@ -11,7 +11,9 @@ Review divergence reopens planning; it never silently edits the plan.
 For details, see:
 
 * [planning.md](./references/planning.md): design tree, frontier questions, plan synthesis
-* [implementation.md](./references/implementation.md): iterative dev loop, refactoring, comments, hygiene
+* [implementation.md](./references/implementation.md): the iterative loop, comment rules, quality objective
+* [refactoring.md](./references/refactoring.md): the refactoring method and taste tests
+* [performance.md](./references/performance.md): anti-pattern scan, severity, report format
 * [review-loop.md](./references/review-loop.md): Open Code Review consensus loop and divergence handling
 
 ## When to Use
@@ -38,14 +40,14 @@ Goal: shared understanding between agent and prompter.
 ## Phase 2: Implement
 
 Goal: the code matches the plan, and the codebase is easier to work with than before.
+The phase is iterative: each iteration is one verifiable increment through a gate.
 
-1. Establish the baseline: run the smallest relevant build, test, and lint commands.
-   Fix failures before editing ([implementation.md](./references/implementation.md)).
-2. Implement inside the captured scope. Iterate: edit, gate, refactor.
-3. Fit check: every planned step done, and every deviation from the plan recorded and
-   explained to the prompter. A silent deviation is a broken contract.
-4. Hygiene pass: comments follow the comment rules in
-   [implementation.md](./references/implementation.md); stale comments updated or deleted.
+1. Baseline: run the smallest relevant build, test, and lint commands. Fix failures
+   before editing.
+2. Iterate ([implementation.md](./references/implementation.md)): edit one goal, gate,
+   refactor, performance check, fit check, hygiene. Repeat until the gate is green,
+   every planned step is done or its deviation explained, and no known refactor target
+   remains.
 
 Exit gate: the gate is green and the fit check passes.
 
