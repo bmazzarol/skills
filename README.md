@@ -20,7 +20,7 @@ without losing the behaviour.
 |---|---|
 | [writing](./writing/SKILL.md) | Cuts AI filler from agent context, docs, prose, and replies. One rule catalog, three audiences: it merges a token-economy checklist, an unslop pass, and a terse reply mode. |
 | [authoring-skills](./authoring-skills/SKILL.md) | Creates and reviews skills: a fill-in template, a pass/fail checklist, and a test-and-iterate loop with a fresh session. |
-| [developing](./developing/SKILL.md) | Develops a feature end to end: plan to shared understanding, implement through iterative increments, review to consensus with Open Code Review. Divergence renegotiates the plan. Refactoring and performance are internal methods, not separate skills. |
+| [developing](./developing/SKILL.md) | Develops a feature end to end: plan to shared understanding, implement through iterative increments, review to consensus via independent review sessions. Divergence renegotiates the plan. Refactoring and performance are internal methods, not separate skills. |
 
 More skills land here as they prove themselves. Each one starts life in daily
 work and gets tightened before it goes public.
@@ -34,7 +34,7 @@ so a citation survives edits to the cited text.
 |---|---|
 | authoring-skills | writing: language pass on every skill file (checklist and testing guide) |
 | writing | authoring-skills: structure questions, and the full test-and-iterate loop |
-| developing | writing: language pass on everything the prompter reads. Expects `ocr` (Open Code Review) from the nix config. Its implement phase rolls in refactoring and performance methods as internal references. |
+| developing | writing: language pass on everything the prompter reads. The review phase runs fresh independent sessions; no external review tool needed. Its implement phase rolls in refactoring and performance methods as internal references. |
 
 ## Setup
 

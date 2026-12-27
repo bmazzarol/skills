@@ -14,7 +14,7 @@ For details, see:
 * [implementation.md](./references/implementation.md): the iterative loop, comment rules, quality objective
 * [refactoring.md](./references/refactoring.md): the refactoring method and taste tests
 * [performance.md](./references/performance.md): anti-pattern scan, severity, report format
-* [review-loop.md](./references/review-loop.md): Open Code Review consensus loop and divergence handling
+* [review-loop.md](./references/review-loop.md): independent-session review loop and divergence handling
 
 ## When to Use
 
@@ -55,9 +55,10 @@ Exit gate: the gate is green and the fit check passes.
 
 Goal: consensus between implementer and reviewer.
 
-1. Trigger Open Code Review (`ocr`, provided by the nix config).
-2. Read the findings, fix the blocking ones, rerun. Loop until consensus
-   ([review-loop.md](./references/review-loop.md)).
+1. Run the review loop: a fresh, independent session reviews the change against the
+   plan ([review-loop.md](./references/review-loop.md)).
+2. Fix the blocking findings inside the captured scope, rerun the gate, and run the
+   next pass. Loop until consensus.
 3. Consensus reached: offer the next step (commit, PR, or close) per the repo's flow.
 4. Divergence: stop, diagnose why, and re-enter Phase 1. See the divergence rule below.
 
