@@ -1,6 +1,6 @@
 ---
 name: developing
-description: Develops a feature end to end: plan, implement with tests, review to consensus. Use when taking work from idea to reviewed code.
+description: "Develops a feature end to end: plan, implement with tests, review to consensus. Use when taking work from idea to reviewed code."
 ---
 
 # Developing
